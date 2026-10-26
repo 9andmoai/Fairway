@@ -19,6 +19,8 @@ scope: self-built-ios-app-with-embedded-watch-app
 
 環境はWindows、無料Apple Account、iPhone 16e、Apple Watch Series 7。Refresh障害時のiOSは本人申告27.0.1。最終時点のwatchOSは未再確認。ビルドはGitHub ActionsのMacを使用し、利用者にMacは不要だった。
 
+2026-10-26の[公開先行事例の追加調査](ONLINE_PRECEDENTS_20261026.md)で、WatchのWindows導入・端末内自動Refresh・トンネル転送の参考実装を確認した（当時の調査記録）。
+
 以下にリンクする過去資料には当時の失敗・未確認状態が残る。履歴として保存しており、この最新結果を優先する。
 
 ## iOS更新後の起動・接続障害
