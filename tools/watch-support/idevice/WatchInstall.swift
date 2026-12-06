@@ -8,10 +8,16 @@ extension IdeviceGateway {
         try await withFFIDispatch(on: Self.watchQueue) {
             try self.withWatchTunnel { tunnel, phoneUDID in
                 let query = Self.watchPairingQuery(phoneUDID: phoneUDID, watchUDID: expectedUDID)
-                if let saved = try Self.readWatchKeychainItem(query) {
-                    try Self.withWatchPairingData(saved) { _ in }
-                    return
-                }
+                // Always recreate the pairing from scratch. A stored record can
+                // silently stop being accepted by the Watch (e.g. after an OS
+                // update) while still parsing fine; reusing it would leave the
+                // install failing at start_session (WI_SESSION) with no way to
+                // recover from the UI. Deleting the stored pairing and the host
+                // identity first forces a fresh pair() below.
+                Self.deleteWatchKeychainItem(query)
+                var identityQuery = query
+                identityQuery[kSecAttrService as String] = Self.watchKeychainService + ".identity"
+                Self.deleteWatchKeychainItem(identityQuery)
                 let (hostID, systemBUID) = try Self.watchPairingIdentity(for: query)
                 var pairing: OpaquePointer?
                 let error = expectedUDID.withCString { watch in
@@ -164,6 +170,10 @@ extension IdeviceGateway {
         if status == errSecItemNotFound { return nil }
         guard status == errSecSuccess, let data = item as? Data else { throw watchPairingStorageError }
         return data
+    }
+
+    private static func deleteWatchKeychainItem(_ query: [String: Any]) {
+        SecItemDelete(query as CFDictionary)
     }
 
     private static func addWatchKeychainItem(_ data: Data, query: [String: Any]) throws {
