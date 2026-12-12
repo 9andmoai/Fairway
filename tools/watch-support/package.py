@@ -27,7 +27,7 @@ with zipfile.ZipFile(source, 'w', zipfile.ZIP_DEFLATED) as archive:
         archive.write(path, 'SideStore/'+relative.as_posix())
     here = Path(__file__).resolve().parent
     for path in here.rglob('*'):
-        if path.is_file() and '__pycache__' not in path.parts:
+        if path.is_file() and not any(part in {'.build', '.swiftpm', '.git', '__pycache__'} for part in path.parts):
             archive.write(path, 'PersonalBuild/'+path.relative_to(here).as_posix())
     if (root/'NativeIDeviceSource/ffi/src/watch_connection_probe.rs').is_file():
         archive.write(here.parents[1]/'.github/workflows/sidestore-watch-probe.yml',
@@ -42,5 +42,8 @@ if (root/'NativeIDeviceSource/ffi/src/watch_connection_probe.rs').is_file():
     report.update(watch_connection_probe=True,
                   idevice_base='3e55c8486b2057e40c1f74aaaa1155c82341cf76',
                   probe_changes_apps=False, physical_probe_verified=False)
+if (root/'Dependencies/SideSign/Sources/Models/FWOSRecoveryAdvice.swift').is_file():
+    report.update(os_recovery_overlay=True, codesignkit_base='d0c67710fda9a2646b9e829cb2cf443892728371',
+                  physical_os_update_recovery_verified=False, future_ios_compatibility_guaranteed=False)
 (out/'SideStore-Watch-build.json').write_text(json.dumps(report, indent=2)+'\n')
 print(json.dumps(report))

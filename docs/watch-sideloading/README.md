@@ -1,6 +1,6 @@
 ---
 topic: reusable-watch-sideloading
-updated: 2026-11-05
+updated: 2026-11-25
 status: physical-install-and-manual-refresh-verified
 scope: self-built-ios-app-with-embedded-watch-app
 ---
@@ -20,6 +20,10 @@ scope: self-built-ios-app-with-embedded-watch-app
 環境はWindows、無料Apple Account、iPhone 16e、Apple Watch Series 7。Refresh障害時のiOSは本人申告27.0.1。最終時点のwatchOSは未再確認。ビルドはGitHub ActionsのMacを使用し、利用者にMacは不要だった。
 
 以下にリンクする過去資料には当時の失敗・未確認状態が残る。履歴として保存しており、この最新結果を優先する。
+
+## iOS更新後の起動・接続障害
+
+[OS更新後の復旧手順と実装](IOS_UPDATE_RECOVERY.md)を参照。通常版にも起きる問題と改造版の対策を分け、起動不能をペアリングエラーと決めつけない。今回の家族端末の復旧は未確認。
 
 ## 読む順番
 
