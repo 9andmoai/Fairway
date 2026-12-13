@@ -27,7 +27,7 @@ IPAと対応ソースZIPはローカルにも保存済み。`release/`はGit管�
 
 1. SideStoreを更新する場合、現在動くSideStoreの「My Apps」→「＋」で改修版SideStoreのIPAを選び、同じアプリへ上書きする。拡張機能の選択は成功した導入時と同じ「Keep App Extensions (Register App ID for Each Extension)」。別のSideStoreが増えた場合は継続せず識別子を確認する。
 2. Wi-FiとLocalDevVPNを接続する。既存のApple Account、証明書、Remote Pairingを維持する。
-3. 初回だけ設定の「Watch対応」でWatchのUDIDを登録する。新規端末で接続準備が必要なら、ロック解除したWatchを近くに置いて「Watchペアリングを準備」。既存の保存済みWatchペアリングは再利用される。
+3. 初回だけ設定の「Watch対応」でWatchのUDIDを登録する。新規端末で接続準備が必要なら、ロック解除したWatchを近くに置いて「Watchペアリングを準備」。このボタンは保存済みのWatchペアリングとホスト識別情報を消して作り直すため、ペアリングが無い・拒否されるときにだけ1回押す。Watchを手首につけて画面を起こし、承認表示にすぐ承認する（[2026-12-13の復旧記録](RECOVERY_20261213.md)）。
 4. 「My Apps」→「＋」からiPhone版とWatch版を含む完全な未署名IPAを選ぶ。署名後にiPhoneへ導入し、その後Watchへ直接転送する。
 5. 両端末で起動確認。「My Apps」で対象アプリの期限表示からRefreshし、完了後Watchでも開く。保存済みデータも確認する。
 6. 再度Refreshし、同じ操作でIDが増えたりエラーが再発したりしないか確認する。自動更新は、手動成功後に設定と実行履歴を確認する。
@@ -75,7 +75,7 @@ python3 tools/watch-support/apply_group_refresh_fix.py build/SideStore
 | `SideSign/WatchBundleSupport.swift`（上記フォルダ内） | Watch登録、プロファイル取得と照合 |
 | `idevice/WatchConnectionProbe.rs` / `.swift` | RSDからWatch本人へ接続する非破壊診断 |
 | `idevice/WatchInstall.rs` | Watch専用pair/session、署名済みアプリ送信、DataComplete確認、転送解除 |
-| `idevice/WatchInstall.swift` | 独立トンネル、共有直列キュー、Watch鍵のKeychain保存・再利用 |
+| `idevice/WatchInstall.swift` | 独立トンネル、共有直列キュー、Watch鍵のKeychain保存・導入時の再利用（準備のたびに作り直し） |
 | `apply_watch_install.py` | iPhone導入後、成功日時記録前にWatch導入を実行 |
 | `apply_refresh_diagnostic.py` | どの署名準備段階で失敗したかをFWDIAGコードで表示 |
 | `apply_group_refresh_fix.py` | 更新ごとのチームID重複追加を防ぎ、Fairwayの既知重複を補正 |
