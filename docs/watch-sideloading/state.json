@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-25",
+  "updated": "2026-12-13",
   "path_base": "repository-root",
   "entry_point": "docs/watch-sideloading/README.md",
   "current_strategy": {
@@ -14,14 +14,14 @@
     "apple_account": "free",
     "iphone": "iPhone 16e",
     "watch": "Apple Watch Series 7",
-    "ios_user_reported": "26.6.2",
-    "watchos_user_reported": "26.6",
+    "ios_user_reported": "27.2.1",
+    "watchos_user_reported": "26.6.1",
     "user_has_mac": false,
     "build_environment": "GitHub Actions macOS"
   },
   "user_reported_evidence": {
     "source": "conversation with device owner",
-    "date": "2026-11-05",
+    "date": "2026-12-13",
     "loader_install_and_watch_launch": true,
     "modified_sidestore_install": true,
     "manual_refresh_and_subsequent_watch_launch": true,
@@ -29,9 +29,9 @@
     "automatic_refresh_execution_verified": false,
     "watch_launch_after_old_profile_expiry_verified": false,
     "comprehensive_score_sync_and_battery_verified": false,
-    "confirmed_app_version": "0.4.0",
+    "confirmed_app_version": "0.5.3",
     "watch_binary_replaced_by_sidestore_verified": true,
-    "qualification": "User confirmed direct SideStore installation on iPhone and Watch, then successful Fairway Refresh and Watch operation after the App Group fix. Automatic execution and post-expiry operation are separate checks."
+    "qualification": "User confirmed direct SideStore installation on iPhone and Watch, then successful Fairway Refresh and Watch operation after the App Group fix. Automatic execution and post-expiry operation are separate checks. On 2026-12-13 the expired SideStore was reinstalled via the Windows loader, Fairway 0.4.0 was installed on iPhone and Watch, and 0.5.3 was over-installed and verified on both devices. Routine Fairway Refresh is still unverified."
   },
   "limitations": [
     "Fresh Watch install and manual Refresh followed by Watch operation are user-confirmed with the final repaired build. New apps, automatic execution, and post-expiry operation need their own checks.",
@@ -124,17 +124,25 @@
     "yaml_parser_checked": false
   },
   "latest_app_build": {
-    "version": "0.4.0",
-    "file": "release/Fairway-0.4.0-unsigned.ipa",
-    "sha256": "dc22ec33668f9652b56d2a537941a28c3ec3d25ceee68dcf825c60dae8dd76b1",
-    "source_commit": "975267b2c38dce30eaea5d9b0647bdba3999268e",
-    "source_zip": "release/Fairway-0.4.0-source.zip",
-    "source_sha256": "61e79af07e0ebcffb2ae3d6e9af6ee8f0739bbba0773d019d39bd983263bedf5",
-    "ci_run": "https://github.com/iwamoto0414yuuki-droid/Fairway/actions/runs/40195208658",
-    "native_tests": 44,
-    "physical_update_verified": false,
-    "notes": "Native 44 tests pass; SideStore iPhone installation reported, Watch installation failed. Do not downgrade user data to 0.3.0.",
-    "watch_install_user_reported": "failed: This app could not be installed at this time; Watch app absent"
+    "version": "0.5.3",
+    "file": "Fairway-0.5.3-unsigned.ipa",
+    "sha256": "eead0ecfc4ff81a929e22762e99766cb8975fb806fe43763efd7f8fd56bb97b8",
+    "source_branch": "fairway-round-050-ci",
+    "ci": "fork workflow run 2026-12-06, artifact Fairway-0.5.3-hole-history",
+    "physical_update_verified": true,
+    "watch_install_verified": true,
+    "notes": "Start screen has no 18/9-hole choice; each half selects a course side (IN/OUT/東/西/南/北). Verified on iPhone and Watch on 2026-12-13. Saved rounds from before 2026-12-06 were lost when the app was deleted.",
+    "watch_install_user_reported": "verified: installed and launches on Watch"
+  },
+  "recovery_2026_12_13": {
+    "document": "docs/watch-sideloading/RECOVERY_20261213.md",
+    "sidestore_expired": true,
+    "sidestore_reinstalled_via_loader": true,
+    "refresh_after_reinstall": "Expires in 7 DAYS",
+    "fairway_040_installed_iphone_and_watch": true,
+    "fairway_053_overinstalled_and_verified": true,
+    "next_refresh_check": "2026-12-19",
+    "certificate_expires_about": "2026-12-20"
   },
   "current_incident": {
     "document": "docs/watch-sideloading/WATCH_INSTALL_0.4.0.md",
