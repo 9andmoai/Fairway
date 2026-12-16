@@ -1,7 +1,7 @@
 ---
 topic: watch-install-retry-and-english-ui
 updated: 2026-12-16
-status: implemented-ci-pending-physical-unverified
+status: ci-tested-physical-unverified
 issues: 9andmoai/Fairway#1, 9andmoai/Fairway#2
 ---
 
@@ -44,5 +44,5 @@ issues: 9andmoai/Fairway#1, 9andmoai/Fairway#2
 ## 確認状況
 
 - 2026-12-16：固定版SideStore（`d97ec13`）に全overlayを適用し、日本語の文字列がすべて置き換わること、2回目の適用が拒否されることをWindows上で確認した。
-- Rustのユニットテスト（失敗コードの区別、短いエラーコードだけを残すこと）と、Swiftのビルド・既存テストはGitHub Actionsで確認する。**未実行**。
+- 2026-12-16：[CI 49740456374](https://github.com/9andmoai/Fairway/actions/runs/49740456374)で成功。OS復旧判定12件、Watch導入（Rust）10件（追加2件を含む）、証明書5件、Watch署名27件、未署名IPAのビルド。
 - 実機での再試行の効果、英語表示の見た目は**未確認**。報告者が実機で試すと申し出ている。

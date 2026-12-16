@@ -267,8 +267,10 @@
     "english_ui_overlay": "tools/watch-support/apply_english.py (apply last)",
     "root_cause_confirmed": false,
     "prefer_wifi_comparison_done": false,
-    "ci_verified": false,
+    "ci_verified": true,
+    "ci": "https://github.com/9andmoai/Fairway/actions/runs/49740456374",
+    "tests": {"recovery_policy": 12, "native_watch": 10, "certificate_parser": 5, "watch_signing": 27},
     "physical_verified": false,
-    "status": "implemented-ci-pending-physical-unverified"
+    "status": "ci-tested-physical-unverified"
   }
 }
