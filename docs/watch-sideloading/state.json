@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-13",
+  "updated": "2026-12-16",
   "path_base": "repository-root",
   "entry_point": "docs/watch-sideloading/README.md",
   "current_strategy": {
@@ -257,5 +257,18 @@
     "ipa": "release/SideStore-Watch-OS-Recovery-20261125/SideStore-Watch-OS-Recovery.ipa",
     "source_zip": "release/SideStore-Watch-OS-Recovery-20261125/SideStore-Watch-OS-Recovery-source.zip",
     "status": "build-and-regression-tested-physical-recovery-unverified"
+  },
+  "watch_install_retry_and_english": {
+    "updated": "2026-12-16",
+    "guide": "docs/watch-sideloading/WATCH_INSTALL_RETRY.md",
+    "issues": ["9andmoai/Fairway#1", "9andmoai/Fairway#2"],
+    "new_stage_codes": ["WI_INSTALL_SEND", "WI_INSTALL_READ", "WI_INSTALL_REJECTED"],
+    "automatic_retry": {"count": 1, "delay_seconds": 3, "stages": ["WI_CONNECT", "WI_INSTALL_SEND", "WI_INSTALL_READ"], "repairs_pairing": false},
+    "english_ui_overlay": "tools/watch-support/apply_english.py (apply last)",
+    "root_cause_confirmed": false,
+    "prefer_wifi_comparison_done": false,
+    "ci_verified": false,
+    "physical_verified": false,
+    "status": "implemented-ci-pending-physical-unverified"
   }
 }

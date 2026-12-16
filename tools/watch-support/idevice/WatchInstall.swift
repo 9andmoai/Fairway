@@ -55,7 +55,26 @@ extension IdeviceGateway {
         }
     }
 
+    // Transport failures only: the connection broke before or while sending, or
+    // before the Watch replied. Never retried: an explicit rejection by the Watch
+    // (WI_INSTALL_REJECTED), a timeout while the Watch may still be installing,
+    // and any setup or pairing failure. A retry reuses the saved pairing.
+    private static let retryableWatchInstallStages: Set<String> = ["WI_CONNECT", "WI_INSTALL_SEND", "WI_INSTALL_READ"]
+    private static let watchInstallRetryDelay: UInt64 = 3_000_000_000
+
     public func installWatchApp(expectedUDID: String, signedAppURL: URL) async throws {
+        do {
+            try await installWatchAppOnce(expectedUDID: expectedUDID, signedAppURL: signedAppURL)
+        } catch let error as NSError where error.domain == "FairwayWatchInstall" && error.code == 5
+                    && Self.retryableWatchInstallStages.contains(error.userInfo[Self.watchStageKey] as? String ?? "") {
+            // The first transfer can fail while the Watch link comes up; the
+            // signed Watch app is still staged, so try once more on a fresh tunnel.
+            try await Task.sleep(nanoseconds: Self.watchInstallRetryDelay)
+            try await installWatchAppOnce(expectedUDID: expectedUDID, signedAppURL: signedAppURL)
+        }
+    }
+
+    private func installWatchAppOnce(expectedUDID: String, signedAppURL: URL) async throws {
         try await withFFIDispatch(on: Self.watchQueue) {
             try self.withWatchTunnel { tunnel, phoneUDID in
                 try Self.withSavedWatchPairing(phoneUDID: phoneUDID, watchUDID: expectedUDID) { pairing in
@@ -196,7 +215,8 @@ extension IdeviceGateway {
         defer { idevice_error_free(error) }
         let knownCodes = [
             "WI_INSTALLED_CLEANUP", "WI_SETUP_TIMEOUT", "WI_PAIR_TIMEOUT", "WI_ZIP_SETUP_TIMEOUT",
-            "WI_INSTALL_TIMEOUT", "WI_ZIP_SERVICE", "WI_ZIP_TLS", "WI_REGISTRY", "WI_IDENTITY",
+            "WI_INSTALL_TIMEOUT", "WI_INSTALL_SEND", "WI_INSTALL_READ", "WI_INSTALL_REJECTED",
+            "WI_ZIP_SERVICE", "WI_ZIP_TLS", "WI_REGISTRY", "WI_IDENTITY",
             "WI_SESSION", "WI_CONNECT", "WI_FORWARD", "WI_SERVICE", "WI_INPUT", "WI_APP",
             "WI_PAIR", "WI_INSTALL"
         ]
@@ -206,7 +226,23 @@ extension IdeviceGateway {
         if stage == "WI_INSTALLED_CLEANUP" {
             throw watchError(code: 6, message: "WI_INSTALLED_CLEANUP: Watchへの導入は完了しましたが、接続の終了に失敗しました。")
         }
-        throw watchError(code: code, message: stage.map { $0 + ": " + message } ?? message)
+        guard let stage else { throw watchError(code: code, message: message) }
+        var text = stage
+        // The native side appends only a short identifier-like code from the Watch.
+        if stage == "WI_INSTALL_REJECTED", let detail = Self.watchRejectionDetail(in: diagnostic) {
+            text += " (" + detail + ")"
+        }
+        text += ": " + message
+        if code == 5 && retryableWatchInstallStages.contains(stage) {
+            text += " " + "iPhoneのアプリは導入済みです。もう一度UpdateまたはRefreshを押すとWatchへの導入を再試行します。"
+        }
+        throw watchError(code: code, message: text, stage: stage)
+    }
+
+    private static func watchRejectionDetail(in diagnostic: String) -> String? {
+        guard let marker = diagnostic.range(of: "WI_INSTALL_REJECTED:") else { return nil }
+        let detail = diagnostic[marker.upperBound...].prefix { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "_" || $0 == ".") }
+        return detail.isEmpty ? nil : String(detail.prefix(64))
     }
 
     private static var watchConnectionError: NSError {
@@ -217,7 +253,11 @@ extension IdeviceGateway {
         watchError(code: 2, message: "Watchのペアリング情報をキーチェーンで利用できません。")
     }
 
-    private static func watchError(code: Int, message: String) -> NSError {
-        NSError(domain: "FairwayWatchInstall", code: code, userInfo: [NSLocalizedDescriptionKey: message])
+    private static let watchStageKey = "FairwayWatchStage"
+
+    private static func watchError(code: Int, message: String, stage: String? = nil) -> NSError {
+        var info: [String: Any] = [NSLocalizedDescriptionKey: message]
+        if let stage { info[watchStageKey] = stage }
+        return NSError(domain: "FairwayWatchInstall", code: code, userInfo: info)
     }
 }

@@ -25,6 +25,10 @@ scope: self-built-ios-app-with-embedded-watch-app
 
 [OS更新後の復旧手順と実装](IOS_UPDATE_RECOVERY.md)を参照。通常版にも起きる問題と改造版の対策を分け、起動不能をペアリングエラーと決めつけない。今回の家族端末の復旧は未確認。
 
+## 初回のWatch導入失敗（WI_INSTALL）と英語表示
+
+[自動再試行と英語表示](WATCH_INSTALL_RETRY.md)を参照。WI_INSTALLを送信・受信・Watchの拒否に分け、接続切れのときだけ1回自動で再試行する。Watch対応画面は日本語以外の端末で英語になる。実機では未確認。
+
 ## 読む順番
 
 0. [完成版を使う・他アプリに再利用する手順](REUSE_GUIDE.md)

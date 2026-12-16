@@ -50,6 +50,7 @@ jobs:
           python3 tools/watch-support/apply_refresh_diagnostic.py build/SideStore
           python3 tools/watch-support/apply_group_refresh_fix.py build/SideStore
           python3 tools/watch-support/apply_os_recovery.py build/SideStore
+          python3 tools/watch-support/apply_english.py build/SideStore
       - name: Native Watch unit tests
         working-directory: build/SideStore/NativeIDeviceSource
         env:

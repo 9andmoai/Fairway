@@ -26,6 +26,55 @@ const INSTALL_TIMEOUT: Duration = Duration::from_secs(180);
 
 type Failure = &'static str;
 
+/// A stage code plus, for an explicit rejection, the Watch's short error code.
+#[derive(Debug, PartialEq)]
+struct WatchFailure {
+    code: Failure,
+    detail: Option<String>,
+}
+
+impl From<Failure> for WatchFailure {
+    fn from(code: Failure) -> Self {
+        Self { code, detail: None }
+    }
+}
+
+/// Why streaming the staged Watch app failed. Transport failures (Send, Read)
+/// can be retried by the caller; an explicit rejection from the Watch cannot.
+#[derive(Debug, PartialEq)]
+enum StreamFailure {
+    /// The staged bundle could not be read or framed; nothing reached the Watch.
+    Local,
+    /// Writing to the conduit failed: the connection was lost while sending.
+    Send,
+    /// Reading or decoding the Watch's reply failed: the connection was lost.
+    Read,
+    /// The Watch replied with an error, carrying its short error code if any.
+    Rejected(Option<String>),
+}
+
+impl StreamFailure {
+    fn into_failure(self) -> WatchFailure {
+        match self {
+            Self::Local => "WI_APP".into(),
+            Self::Send => "WI_INSTALL_SEND".into(),
+            Self::Read => "WI_INSTALL_READ".into(),
+            Self::Rejected(detail) => WatchFailure { code: "WI_INSTALL_REJECTED", detail },
+        }
+    }
+}
+
+/// Keep only a short, identifier-like error code from the Watch. Free-form
+/// descriptions can contain paths or identifiers and stay out of the report.
+fn short_error_code(value: Option<&Value>) -> Option<String> {
+    let text = value?.as_string()?;
+    let valid = !text.is_empty()
+        && text.len() <= 64
+        && text.bytes().all(|byte| byte.is_ascii_alphanumeric() || byte == b'_' || byte == b'.')
+        && !text.starts_with("WI_");
+    valid.then(|| text.to_string())
+}
+
 enum Operation<'a> {
     Prepare { host_id: String, system_buid: String },
     Install { pairing: &'a PairingFile, app: &'a Path },
@@ -65,7 +114,7 @@ async fn run_operation(
     handshake: &mut RsdHandshakeHandle,
     expected: &str,
     operation: Operation<'_>,
-) -> Result<Option<PairingFile>, Failure> {
+) -> Result<Option<PairingFile>, WatchFailure> {
     let mut lockdown_attempted = false;
     let mut zip_forward_attempted = None;
     let setup = tokio::time::timeout(CONTROL_TIMEOUT, async {
@@ -95,14 +144,14 @@ async fn run_operation(
         Ok(lockdown)
     }).await.unwrap_or(Err("WI_SETUP_TIMEOUT"));
 
-    let result = match (setup, operation) {
-        (Err(code), _) => Err(code),
+    let result: Result<Option<PairingFile>, WatchFailure> = match (setup, operation) {
+        (Err(code), _) => Err(code.into()),
         (Ok(mut lockdown), Operation::Prepare { host_id, system_buid }) => {
             tokio::time::timeout(CONTROL_TIMEOUT, async {
                 let pairing = lockdown.pair(host_id, system_buid, Some("FairwayWatchInstall"))
                     .await.map_err(|_| "WI_PAIR")?;
                 Ok(Some(pairing))
-            }).await.unwrap_or(Err("WI_PAIR_TIMEOUT"))
+            }).await.unwrap_or(Err("WI_PAIR_TIMEOUT")).map_err(WatchFailure::from)
         }
         (Ok(mut lockdown), Operation::Install { pairing, app }) => {
             let connection = tokio::time::timeout(CONTROL_TIMEOUT, async {
@@ -126,10 +175,12 @@ async fn run_operation(
             }).await.unwrap_or(Err("WI_ZIP_SETUP_TIMEOUT"));
 
             match connection {
-                Ok(mut connection) => tokio::time::timeout(INSTALL_TIMEOUT, stream_watch_app(&mut connection, app))
-                    .await.map_err(|_| "WI_INSTALL_TIMEOUT")
-                    .and_then(|status| status.map(|_| None).map_err(|_| "WI_INSTALL")),
-                Err(code) => Err(code),
+                Ok(mut connection) => match tokio::time::timeout(INSTALL_TIMEOUT, stream_watch_app(&mut connection, app)).await {
+                    Err(_) => Err("WI_INSTALL_TIMEOUT".into()),
+                    Ok(Ok(())) => Ok(None),
+                    Ok(Err(failure)) => Err(failure.into_failure()),
+                },
+                Err(code) => Err(code.into()),
             }
         }
     };
@@ -155,15 +206,23 @@ async fn run_operation(
     // Returning the successful pairing record allows the caller to preserve the
     // credential even if cleanup fails after the device accepted the pairing.
     match result {
-        Ok(None) if !cleanup_ok => Err("WI_INSTALLED_CLEANUP"),
+        Ok(None) if !cleanup_ok => Err("WI_INSTALLED_CLEANUP".into()),
         result => result,
     }
 }
 
-fn ffi_result(result: Result<(), Failure>) -> *mut IdeviceFfiError {
+/// "CODE" or "CODE:detail". The Swift side matches CODE as a whole token.
+fn failure_message(failure: &WatchFailure) -> String {
+    match &failure.detail {
+        Some(detail) => format!("{}:{detail}", failure.code),
+        None => failure.code.to_string(),
+    }
+}
+
+fn ffi_result(result: Result<(), impl Into<WatchFailure>>) -> *mut IdeviceFfiError {
     match result {
         Ok(()) => null_mut(),
-        Err(code) => ffi_err!(IdeviceError::InternalError(code.into())),
+        Err(failure) => ffi_err!(IdeviceError::InternalError(failure_message(&failure.into()))),
     }
 }
 
@@ -256,14 +315,15 @@ const ZIP_EXTRA: &[u8] = &[
 async fn stream_watch_app(
     connection: &mut Idevice,
     app: &Path,
-) -> Result<(), ()> {
+) -> Result<(), StreamFailure> {
+    use StreamFailure::Local;
     let app_name = app
         .file_name()
-        .ok_or(())?
-        .to_str().ok_or(())?;
+        .ok_or(Local)?
+        .to_str().ok_or(Local)?;
 
     let mut files = Vec::new();
-    collect_files(app, &mut files)?;
+    collect_files(app, &mut files).map_err(|_| Local)?;
     files.sort();
 
     let mut entries = Vec::with_capacity(files.len());
@@ -271,13 +331,13 @@ async fn stream_watch_app(
 
     for source in files {
         let relative = source
-            .strip_prefix(app).map_err(|_| ())?;
-        let relative = relative.to_str().ok_or(())?;
+            .strip_prefix(app).map_err(|_| Local)?;
+        let relative = relative.to_str().ok_or(Local)?;
         let destination = format!("Payload/{app_name}/{relative}");
-        let size = std::fs::metadata(&source).map_err(|_| ())?.len();
-        u32::try_from(size).map_err(|_| ())?;
-        u16::try_from(destination.len()).map_err(|_| ())?;
-        total_uncompressed = total_uncompressed.checked_add(size).ok_or(())?;
+        let size = std::fs::metadata(&source).map_err(|_| Local)?.len();
+        u32::try_from(size).map_err(|_| Local)?;
+        u16::try_from(destination.len()).map_err(|_| Local)?;
+        total_uncompressed = total_uncompressed.checked_add(size).ok_or(Local)?;
         entries.push((source, destination));
     }
 
@@ -309,17 +369,17 @@ async fn stream_watch_app(
     insert_integer(
         &mut metadata,
         "RecordCount",
-        i64::try_from(entries.len() + 2).map_err(|_| ())?,
+        i64::try_from(entries.len() + 2).map_err(|_| Local)?,
     );
     insert_integer(
         &mut metadata,
         "TotalUncompressedBytes",
-        i64::try_from(total_uncompressed).map_err(|_| ())?,
+        i64::try_from(total_uncompressed).map_err(|_| Local)?,
     );
     insert_integer(&mut metadata, "Version", 2);
 
     let mut metadata_bytes = Vec::new();
-    Value::Dictionary(metadata).to_writer_xml(&mut metadata_bytes).map_err(|_| ())?;
+    Value::Dictionary(metadata).to_writer_xml(&mut metadata_bytes).map_err(|_| Local)?;
 
     send_prefixed_plist(connection, init_transfer).await?;
     send_zip_directory(connection, "META-INF/").await?;
@@ -331,21 +391,21 @@ async fn stream_watch_app(
     .await?;
 
     for (source, destination) in entries {
-        let data = tokio::fs::read(&source).await.map_err(|_| ())?;
+        let data = tokio::fs::read(&source).await.map_err(|_| Local)?;
         send_zip_file(connection, &destination, &data).await?;
     }
 
     connection
         .send_raw(CENTRAL_DIRECTORY_HEADER)
         .await
-        .map_err(|_| ())?;
+        .map_err(|_| StreamFailure::Send)?;
 
     wait_for_watch_install(connection).await
 }
 
 async fn wait_for_watch_install(
     connection: &mut Idevice,
-) -> Result<(), ()> {
+) -> Result<(), StreamFailure> {
     loop {
         let response = read_prefixed_plist(connection).await?;
 
@@ -355,15 +415,20 @@ async fn wait_for_watch_install(
     }
 }
 
-fn install_complete(response: &Dictionary) -> Result<bool, ()> {
+/// Ok(true) on completion, Ok(false) while in progress. An error in the reply is
+/// an explicit rejection by the Watch, never a transport failure.
+fn install_complete(response: &Dictionary) -> Result<bool, StreamFailure> {
     let complete = response.get("Status").and_then(Value::as_string) == Some("DataComplete");
     if response.contains_key("Error") {
-        return Err(());
+        return Err(StreamFailure::Rejected(short_error_code(response.get("Error"))));
     }
     match response.get("InstallProgressDict") {
         Some(Value::Dictionary(progress)) if !progress.contains_key("Error") => Ok(complete),
+        Some(Value::Dictionary(progress)) => {
+            Err(StreamFailure::Rejected(short_error_code(progress.get("Error"))))
+        }
         None if complete => Ok(true),
-        _ => Err(()),
+        _ => Err(StreamFailure::Rejected(None)),
     }
 }
 
@@ -387,10 +452,10 @@ fn collect_files(dir: &Path, files: &mut Vec<PathBuf>) -> Result<(), ()> {
 async fn send_prefixed_plist(
     connection: &mut Idevice,
     dictionary: Dictionary,
-) -> Result<(), ()> {
+) -> Result<(), StreamFailure> {
     let mut payload = Vec::new();
-    Value::Dictionary(dictionary).to_writer_xml(&mut payload).map_err(|_| ())?;
-    let payload_len = u32::try_from(payload.len()).map_err(|_| ())?;
+    Value::Dictionary(dictionary).to_writer_xml(&mut payload).map_err(|_| StreamFailure::Local)?;
+    let payload_len = u32::try_from(payload.len()).map_err(|_| StreamFailure::Local)?;
 
     let mut frame = Vec::with_capacity(payload.len() + 4);
     frame.extend_from_slice(&payload_len.to_be_bytes());
@@ -399,50 +464,51 @@ async fn send_prefixed_plist(
     connection
         .send_raw(&frame)
         .await
-        .map_err(|_| ())?;
+        .map_err(|_| StreamFailure::Send)?;
     Ok(())
 }
 
-async fn read_prefixed_plist(connection: &mut Idevice) -> Result<Dictionary, ()> {
+async fn read_prefixed_plist(connection: &mut Idevice) -> Result<Dictionary, StreamFailure> {
+    use StreamFailure::Read;
     let len = connection
         .read_raw(4)
         .await
-        .map_err(|_| ())?;
+        .map_err(|_| Read)?;
     let payload_len = u32::from_be_bytes([len[0], len[1], len[2], len[3]]) as usize;
-    if !(1..=1048576).contains(&payload_len) { return Err(()); }
+    if !(1..=1048576).contains(&payload_len) { return Err(Read); }
     let payload = connection
         .read_raw(payload_len)
         .await
-        .map_err(|_| ())?;
-    let value: Value = plist::from_bytes(&payload).map_err(|_| ())?;
+        .map_err(|_| Read)?;
+    let value: Value = plist::from_bytes(&payload).map_err(|_| Read)?;
 
     match value {
         Value::Dictionary(dictionary) => Ok(dictionary),
-        _ => Err(()),
+        _ => Err(Read),
     }
 }
 
-async fn send_zip_directory(connection: &mut Idevice, name: &str) -> Result<(), ()> {
-    let header = zip_header(name, 0, 0)?;
+async fn send_zip_directory(connection: &mut Idevice, name: &str) -> Result<(), StreamFailure> {
+    let header = zip_header(name, 0, 0).map_err(|_| StreamFailure::Local)?;
     connection
         .send_raw(&header)
         .await
-        .map_err(|_| ())?;
+        .map_err(|_| StreamFailure::Send)?;
     Ok(())
 }
 
-async fn send_zip_file(connection: &mut Idevice, name: &str, data: &[u8]) -> Result<(), ()> {
-    let size = u32::try_from(data.len()).map_err(|_| ())?;
-    let header = zip_header(name, size, crc32_ieee(data))?;
+async fn send_zip_file(connection: &mut Idevice, name: &str, data: &[u8]) -> Result<(), StreamFailure> {
+    let size = u32::try_from(data.len()).map_err(|_| StreamFailure::Local)?;
+    let header = zip_header(name, size, crc32_ieee(data)).map_err(|_| StreamFailure::Local)?;
 
     connection
         .send_raw(&header)
         .await
-        .map_err(|_| ())?;
+        .map_err(|_| StreamFailure::Send)?;
     connection
         .send_raw(data)
         .await
-        .map_err(|_| ())?;
+        .map_err(|_| StreamFailure::Send)?;
     Ok(())
 }
 
@@ -541,6 +607,42 @@ mod tests {
         assert_eq!(install_complete(&response), Ok(true));
         insert_string(&mut response, "Error", "Failed");
         assert!(install_complete(&response).is_err());
+    }
+
+    #[test]
+    fn watch_rejection_keeps_only_a_short_error_code() {
+        let mut response = Dictionary::new();
+        insert_string(&mut response, "Error", "APIInternalError");
+        insert_string(&mut response, "ErrorDescription", "Failed at /private/var/mobile/Example");
+        assert_eq!(
+            install_complete(&response),
+            Err(StreamFailure::Rejected(Some("APIInternalError".into())))
+        );
+
+        let mut progress = Dictionary::new();
+        insert_string(&mut progress, "Error", "Failed at /private/var/mobile/Example");
+        let mut nested = Dictionary::new();
+        nested.insert("InstallProgressDict".into(), Value::Dictionary(progress));
+        assert_eq!(install_complete(&nested), Err(StreamFailure::Rejected(None)));
+
+        assert_eq!(short_error_code(Some(&Value::String("WI_INSTALL_SEND".into()))), None);
+        assert_eq!(short_error_code(Some(&Value::String("A".repeat(65)))), None);
+        assert_eq!(short_error_code(Some(&Value::Integer(1i64.into()))), None);
+        assert_eq!(short_error_code(None), None);
+    }
+
+    #[test]
+    fn watch_install_failures_have_distinct_stage_codes() {
+        let message = |failure: StreamFailure| failure_message(&failure.into_failure());
+        assert_eq!(message(StreamFailure::Send), "WI_INSTALL_SEND");
+        assert_eq!(message(StreamFailure::Read), "WI_INSTALL_READ");
+        assert_eq!(message(StreamFailure::Local), "WI_APP");
+        assert_eq!(message(StreamFailure::Rejected(None)), "WI_INSTALL_REJECTED");
+        assert_eq!(
+            message(StreamFailure::Rejected(Some("APIInternalError".into()))),
+            "WI_INSTALL_REJECTED:APIInternalError"
+        );
+        assert_eq!(failure_message(&"WI_INSTALL_TIMEOUT".into()), "WI_INSTALL_TIMEOUT");
     }
 
     #[test]
