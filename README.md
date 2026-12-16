@@ -18,10 +18,10 @@ Keep score on Apple Watch and review each hole on iPhone.
 | [0.4.0 + GroupFix](https://github.com/9andmoai/Fairway/releases/tag/v0.4.0-watch-refresh) | The earlier IPA and corresponding source. Installation, manual refresh and subsequent Watch use were confirmed on the original setup. |
 
 <p>
-  <img src="docs/images/watch-score-0.5.3.png" alt="Watch scoring in Fairway 0.5.3" height="300">
-  <img src="docs/images/watch-hole-0.5.3.png" alt="Watch hole history in Fairway 0.5.3" height="300">
-  <img src="docs/images/iphone-score-0.5.3.png" alt="iPhone scoring in Fairway 0.5.3" height="300">
-  <img src="docs/images/iphone-hole-0.5.3.png" alt="iPhone hole history in Fairway 0.5.3" height="300">
+  <img src="docs/images/watch-score-0.5.3.png" alt="Watch scoring in Fairway 0.5.3" width="200">
+  <img src="docs/images/watch-hole-0.5.3.png" alt="Watch hole history in Fairway 0.5.3" width="200">
+  <img src="docs/images/iphone-score-0.5.3.png" alt="iPhone scoring in Fairway 0.5.3" width="114">
+  <img src="docs/images/iphone-hole-0.5.3.png" alt="iPhone hole history in Fairway 0.5.3" width="114">
 </p>
 
 *Fairway 0.5.3: scoring and hole history on Apple Watch and iPhone.*
