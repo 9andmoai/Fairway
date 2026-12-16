@@ -17,9 +17,14 @@ Keep score on Apple Watch and review each hole on iPhone.
 | **0.5.3 on main** | Course selection, penalty tracking and hole-by-hole history. Run the [iOS workflow](.github/workflows/ios.yml) on your fork and download the Fairway-0.5.3-hole-history artifact. |
 | [0.4.0 + GroupFix](https://github.com/9andmoai/Fairway/releases/tag/v0.4.0-watch-refresh) | The earlier IPA and corresponding source. Installation, manual refresh and subsequent Watch use were confirmed on the original setup. |
 
-![Watch scoring controls in Fairway 0.4.0](docs/images/native-watch-0.4.0.png)
+<p>
+  <img src="docs/images/watch-score-0.5.3.png" alt="Watch scoring in Fairway 0.5.3" height="300">
+  <img src="docs/images/watch-hole-0.5.3.png" alt="Watch hole history in Fairway 0.5.3" height="300">
+  <img src="docs/images/iphone-score-0.5.3.png" alt="iPhone scoring in Fairway 0.5.3" height="300">
+  <img src="docs/images/iphone-hole-0.5.3.png" alt="iPhone hole history in Fairway 0.5.3" height="300">
+</p>
 
-*Watch controls in the earlier 0.4.0 release.*
+*Fairway 0.5.3: scoring and hole history on Apple Watch and iPhone.*
 
 ## Installing on Apple Watch
 
@@ -45,8 +50,8 @@ Apple Watchでスコアを入力し、iPhoneでもホールごとの記録を確
 
 ### バージョンの選び方
 
-- **最新版 0.5.3** は main にあります。フォーク先で[ビルド](.github/workflows/ios.yml)を実行し、成果物 Fairway-0.5.3-hole-history を取得してください。
-- **[旧版 0.4.0 と GroupFix](https://github.com/9andmoai/Fairway/releases/tag/v0.4.0-watch-refresh)** は、当時の実機で導入・手動更新・更新後のWatch動作を確認した組み合わせです。上の画像はこの版です。
+- **最新版 0.5.3** は main にあります。フォーク先で[ビルド](.github/workflows/ios.yml)を実行し、成果物 Fairway-0.5.3-hole-history を取得してください。上の画像はこの版です。
+- **[旧版 0.4.0 と GroupFix](https://github.com/9andmoai/Fairway/releases/tag/v0.4.0-watch-refresh)** は、当時の実機で導入・手動更新・更新後のWatch動作を確認した組み合わせです。
 
 [導入手順](docs/watch-sideloading/REUSE_GUIDE.md)ではWindowsでの初期設定と無料Apple Accountでの署名を説明しています。Watch対応のSideStoreは非公式の実験版です。[OS復旧版](docs/watch-sideloading/IOS_UPDATE_RECOVERY.md)にもGroupFixを含みます。実機での復旧は未確認です。
 
