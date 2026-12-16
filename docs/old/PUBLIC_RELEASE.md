@@ -25,4 +25,4 @@ GitHubの所有者名と、上流ソース由来の著作者表示は公開情�
 
 ## 再利用入口
 
-[完成版の手順書](watch-sideloading/REUSE_GUIDE.md)、[機械可読の状態](watch-sideloading/state.json)、[App Group修正](watch-sideloading/REFRESH_APP_GROUP_SUFFIX.md)。
+[完成版の手順書](../watch-sideloading/REUSE_GUIDE.md)、[機械可読の状態](../watch-sideloading/state.json)、[App Group修正](../watch-sideloading/REFRESH_APP_GROUP_SUFFIX.md)。

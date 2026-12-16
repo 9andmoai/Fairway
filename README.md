@@ -1,58 +1,100 @@
 # Fairway
 
-Keep score on Apple Watch and review each hole on iPhone.
+Apple Watchでゴルフのスコアをつけて、iPhoneでホールごとに見返すアプリです。
+App Storeにはないので、Watch対応に改造したSideStoreを使って、無料のApple AccountでiPhoneとWatchに入れます。
 
-[日本語](#日本語) · [Build Fairway](https://github.com/9andmoai/Fairway/actions/workflows/ios.yml) · [Tested release](https://github.com/9andmoai/Fairway/releases/tag/v0.4.0-watch-refresh)
+[English](#english)
 
-## Play a round
+## 使うもの
 
-1. Choose a course and start a round on your watch.
-2. Count strokes, putts and penalties as you play. Record clubs when you want more detail.
-3. Review individual holes and totals on either device. Edit saved rounds on iPhone.
+| | 何をするもの | ダウンロード |
+| --- | --- | --- |
+| **Fairway 0.5.3** | ゴルフアプリ本体（iPhone＋Watch） | [Fairway-0.5.3-unsigned.ipa](https://github.com/9andmoai/Fairway/releases/download/fairway-v0.5.3/Fairway-0.5.3-unsigned.ipa) |
+| **SideStore（Watch対応版）** | FairwayをiPhoneとWatchに入れる。7日ごとの期限更新（Refresh）もこれで行う | [SideStore-Watch-2026.12.16.ipa](https://github.com/9andmoai/Fairway/releases/download/sidestore-watch-2026.12.16/SideStore-Watch-2026.12.16.ipa) |
+| **Watch情報ツール**（Windows） | 最初に1回だけ、WatchのUDID（端末の番号）を調べる | [Fairway-WatchInfo.exe](https://github.com/9andmoai/Fairway/releases/download/sidestore-watch-2026.12.16/Fairway-WatchInfo.exe) |
 
-## Choose a version
+それぞれの詳しい説明とハッシュ値は [Fairway 0.5.3](https://github.com/9andmoai/Fairway/releases/tag/fairway-v0.5.3) と [SideStore（Watch対応版）](https://github.com/9andmoai/Fairway/releases/tag/sidestore-watch-2026.12.16) のReleaseにあります。
 
-| Version | What you get |
+## 入れ方
+
+### はじめて入れる
+
+1. **普通のSideStoreを入れる。** [SideStoreの公式手順](https://docs.sidestore.io/docs/installation/install)に従って、Windowsから入れます。
+2. **Watch対応版に上書きする。** SideStoreの「My Apps」→「＋」で `SideStore-Watch-2026.12.16.ipa` を選びます。別のSideStoreが増えた場合は、そこで止めてください。
+3. **WatchのUDIDを調べる。** iPhoneをUSBでWindowsにつなぎ、iPhoneとWatchのロックを解除して `Fairway-WatchInfo.exe` を開きます。表示された値は公開しないでください。
+4. **Watchを登録する。** SideStoreの設定にある「Watch対応」でUDIDを入力し、「Watchの登録を確認」を押します。続けて、Watchを手首につけて画面を起こした状態で「Watchペアリングを準備」を押し、Watchに出る確認を承認します。
+5. **Fairwayを入れる。** 「My Apps」→「＋」で `Fairway-0.5.3-unsigned.ipa` を選びます。iPhoneに入った後、Watchにも自動で転送されます。
+6. **7日以内にRefreshする。** 無料アカウントの署名は7日で切れます。「My Apps」でFairwayをRefreshすると、Watch側も一緒に更新されます。
+
+詳しい手順は[導入・期限更新の手順](docs/watch-sideloading/REUSE_GUIDE.md)にあります。
+
+### すでに使っている
+
+- **SideStoreを新しくする：** 「My Apps」→「＋」で新しい `SideStore-Watch-….ipa` を選び、今のSideStoreに上書きします。Watchの登録とペアリングはそのまま残ります。
+- **Fairwayを新しくする：** 「My Apps」→「＋」で新しい `Fairway-….ipa` を選びます。スコアは残ります。
+
+## 困ったとき
+
+| 症状 | 対処 |
 | --- | --- |
-| **0.5.3 on main** | Course selection, penalty tracking and hole-by-hole history. Run the [iOS workflow](.github/workflows/ios.yml) on your fork and download the Fairway-0.5.3-hole-history artifact. |
-| [0.4.0 + GroupFix](https://github.com/9andmoai/Fairway/releases/tag/v0.4.0-watch-refresh) | The earlier IPA and corresponding source. Installation, manual refresh and subsequent Watch use were confirmed on the original setup. |
+| iPhoneには入ったが、Watchへの導入が失敗した | 接続が切れた場合は自動で1回やり直します。それでも失敗したら、もう一度UpdateかRefreshを押します。[詳細](docs/watch-sideloading/WATCH_INSTALL_RETRY.md) |
+| 「このWatchのペアリングを準備してください」と出る | 「Watch対応」で、Watchを起こした状態で「Watchペアリングを準備」を1回押します |
+| SideStoreが期限切れで開かない | Windowsから普通のSideStoreを入れ直してから、Watch対応版を上書きします。Fairwayは消しません。[復旧記録](docs/watch-sideloading/RECOVERY_20261213.md) |
+| iOSを更新したら接続できない | 「Watch対応」の「iPhoneの接続を確認」を使います。[OS更新後の手順](docs/watch-sideloading/IOS_UPDATE_RECOVERY.md) |
+
+どの場合も、Fairwayの削除、証明書の取り消し、アカウントの変更はしないでください。エラーを報告するときは、エラー全文と、iPhoneとWatchのどちらで起きたかを書いてください。UDIDなど端末を特定できる情報は伏せてください。
+
+## Fairwayでできること
+
+1. Watchでコースを選び、ラウンドを始めます。
+2. 打数・パット・ペナルティを数えます。必要ならクラブも記録できます。
+3. ホールごとの記録と合計を、WatchとiPhoneの両方で見られます。保存したラウンドはiPhoneで直せます。
 
 <p>
-  <img src="docs/images/watch-score-0.5.3.png" alt="Watch scoring in Fairway 0.5.3" width="200">
-  <img src="docs/images/watch-hole-0.5.3.png" alt="Watch hole history in Fairway 0.5.3" width="200">
-  <img src="docs/images/iphone-score-0.5.3.png" alt="iPhone scoring in Fairway 0.5.3" width="114">
-  <img src="docs/images/iphone-hole-0.5.3.png" alt="iPhone hole history in Fairway 0.5.3" width="114">
+  <img src="docs/images/watch-score-0.5.3.png" alt="Watchのスコア入力（0.5.3）" width="200">
+  <img src="docs/images/watch-hole-0.5.3.png" alt="Watchのホール履歴（0.5.3）" width="200">
+  <img src="docs/images/iphone-score-0.5.3.png" alt="iPhoneのスコア入力（0.5.3）" width="114">
+  <img src="docs/images/iphone-hole-0.5.3.png" alt="iPhoneのホール履歴（0.5.3）" width="114">
 </p>
 
-*Fairway 0.5.3: scoring and hole history on Apple Watch and iPhone.*
+## 注意
 
-## Installing on Apple Watch
+- SideStoreのWatch対応版は、公式SideStoreとは関係のない非公式の実験版です。
+- 実機で確認できているのは、無料Apple Account・Windows・iPhone 16e・Apple Watch Series 7で、Watch対応版からFairwayを入れて、手動Refresh後もWatchで使えたところまでです。
+- 2026.12.16版で追加した、Watch導入の自動やり直しと英語表示は、まだ実機で確かめていません。
+- 自分のアプリをWatchに入れるのにも使えます。手順は[再利用の手順](docs/watch-sideloading/REUSE_GUIDE.md)にあります。
 
-The [setup guide](docs/watch-sideloading/REUSE_GUIDE.md) covers Windows setup and signing with a free Apple Account. This independent SideStore modification is experimental. The [OS recovery build](docs/watch-sideloading/IOS_UPDATE_RECOVERY.md) retains the [GroupFix repair](docs/watch-sideloading/REFRESH_APP_GROUP_SUFFIX.md). Recovery on a physical device remains unverified.
+## 開発者向け
 
-If Refresh reports an ID mismatch, keep the installed app and scores. Record the exact error and whether it occurred during iPhone signing or Watch transfer. Redact personal identifiers before sharing logs.
-
-[Build SideStore](.github/workflows/sidestore-watch-probe.yml) · [Verification records](docs/watch-sideloading/state.json) · [Contribute](CONTRIBUTING.md) · [License](LICENSE) · [Third-party notices](tools/watch-support/SOURCE.md)
-
-When redistributing modified SideStore binaries, include the corresponding modified source and upstream license notices.
+- ビルド：[Fairway](.github/workflows/ios.yml)、[SideStore（Watch対応版）](.github/workflows/sidestore-watch-probe.yml)、[Watch情報ツール](.github/workflows/watch-info.yml)。どれもGitHub Actionsで手動実行します。
+- Watch導入の仕組みと現在の状態：[docs/watch-sideloading](docs/watch-sideloading/README.md)、[state.json](docs/watch-sideloading/state.json)
+- 過去の調査・検証の記録：[docs/old](docs/old/README.md)
+- 旧版：[Fairway 0.4.0 と GroupFix版SideStore](https://github.com/9andmoai/Fairway/releases/tag/v0.4.0-watch-refresh)
+- [参加方法](CONTRIBUTING.md) · [ライセンス](LICENSE) · [第三者のライセンス](tools/watch-support/SOURCE.md)。改造したSideStoreを配るときは、対応するソースと元のライセンス表示を付けてください。
 
 ---
 
-## 日本語
+## English
 
-Apple Watchでスコアを入力し、iPhoneでもホールごとの記録を確認できるゴルフアプリです。
+Fairway keeps golf scores on Apple Watch and shows each hole on iPhone. It is not on the App Store: you install it on iPhone and Watch with a Watch-enabled SideStore and a free Apple Account.
 
-### ラウンドの流れ
+### What to download
 
-1. Watchでコースを選び、ラウンドを開始します。
-2. 打数・パット・ペナルティを入力します。必要に応じてクラブも記録できます。
-3. 両端末でホール別の履歴と合計を確認し、保存済みの記録はiPhoneで修正できます。
+| | What it does | Download |
+| --- | --- | --- |
+| **Fairway 0.5.3** | The golf app (iPhone + Watch) | [Fairway-0.5.3-unsigned.ipa](https://github.com/9andmoai/Fairway/releases/download/fairway-v0.5.3/Fairway-0.5.3-unsigned.ipa) |
+| **SideStore (Watch-enabled)** | Installs Fairway on iPhone and Watch, and refreshes it every 7 days | [SideStore-Watch-2026.12.16.ipa](https://github.com/9andmoai/Fairway/releases/download/sidestore-watch-2026.12.16/SideStore-Watch-2026.12.16.ipa) |
+| **Watch info tool** (Windows) | Reads your Watch's UDID once, during setup | [Fairway-WatchInfo.exe](https://github.com/9andmoai/Fairway/releases/download/sidestore-watch-2026.12.16/Fairway-WatchInfo.exe) |
 
-### バージョンの選び方
+### First install
 
-- **最新版 0.5.3** は main にあります。フォーク先で[ビルド](.github/workflows/ios.yml)を実行し、成果物 Fairway-0.5.3-hole-history を取得してください。上の画像はこの版です。
-- **[旧版 0.4.0 と GroupFix](https://github.com/9andmoai/Fairway/releases/tag/v0.4.0-watch-refresh)** は、当時の実機で導入・手動更新・更新後のWatch動作を確認した組み合わせです。
+1. Install regular SideStore from Windows by following the [official guide](https://docs.sidestore.io/docs/installation/install).
+2. In SideStore, open My Apps → + and choose `SideStore-Watch-2026.12.16.ipa` to update SideStore in place. Stop if a second SideStore appears.
+3. Connect the iPhone to Windows by USB, unlock iPhone and Watch, and run `Fairway-WatchInfo.exe` to read the Watch UDID. Keep it private.
+4. In SideStore's settings, open Watch Support, enter the UDID and tap Verify Watch registration. Then wake the Watch on your wrist, tap Prepare Watch pairing and approve the prompt on the Watch.
+5. In My Apps → +, choose `Fairway-0.5.3-unsigned.ipa`. It is installed on iPhone and then sent to the Watch.
+6. Refresh Fairway in My Apps within 7 days. The Watch app is refreshed with it.
 
-[導入手順](docs/watch-sideloading/REUSE_GUIDE.md)ではWindowsでの初期設定と無料Apple Accountでの署名を説明しています。Watch対応のSideStoreは非公式の実験版です。[OS復旧版](docs/watch-sideloading/IOS_UPDATE_RECOVERY.md)にもGroupFixを含みます。実機での復旧は未確認です。
+To update later, choose the newer IPA in My Apps → + over the installed one. Your Watch registration, pairing and scores are kept. Never delete Fairway, revoke certificates or switch accounts as a fix. If the Watch install fails after an automatic retry, tap Update or Refresh again. More: [setup and refresh guide](docs/watch-sideloading/REUSE_GUIDE.md) (Japanese), [Watch install retry](docs/watch-sideloading/WATCH_INSTALL_RETRY.md) (Japanese).
 
-更新中にID不一致が出たら、アプリとスコアを残したまま、エラー全文と発生段階を控えてください。ログを共有する際は個人や端末を識別できる情報を伏せてください。
+The Watch-enabled SideStore is an unofficial, experimental modification and is not affiliated with SideStore. Installing Fairway from it and refreshing manually were confirmed with a free Apple Account, Windows, iPhone 16e and Apple Watch Series 7. The automatic retry and English text in the 2026.12.16 build have not been tested on a device yet. When redistributing modified SideStore binaries, include the corresponding source and upstream license notices.

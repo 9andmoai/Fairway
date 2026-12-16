@@ -28,10 +28,10 @@ e2e1663125725c0ed00dc7b89349de76a2af671cdb52d7e66290c210ad842939
 - 18ホールでの電池消費、Series 7の実際の操作性。
 - MapKitのゴルフ場検索・グリーン指定を実機で操作する受け入れ確認。
 
-これらの未確認項目を、モデルの自動テストやビルド成功で代用したとは扱わない。具体的な受け入れ手順は [検証計画](VALIDATION.md)、導入方法は [INSTALL](../INSTALL.md)。
+これらの未確認項目を、モデルの自動テストやビルド成功で代用したとは扱わない。具体的な受け入れ手順は [検証計画](VALIDATION.md)、導入方法は [INSTALL](INSTALL_0.3.0.md)。
 
 ## 確認した画面
 
-![Watchの初期スコア画面](images/native-watch.png)
+![Watchの初期スコア画面](../images/native-watch.png)
 
-![iPhoneのスコア入力](images/native-score.png)
+![iPhoneのスコア入力](../images/native-score.png)

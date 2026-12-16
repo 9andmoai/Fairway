@@ -39,7 +39,7 @@ scope: self-built-ios-app-with-embedded-watch-app
 5. [新しいアプリの構造検査コード](examples/inspect_ipa.py)、[XcodeGenの最小例](examples/project.yml)、[実機ビルドの例](examples/build_unsigned.sh)
 6. [AI向けの再開情報](state.json)
 
-新版0.4.0は44件テスト・画面確認済み。過去のWatch導入失敗は改修版SideStoreの直接転送とApp Group修正により解消した。[変更内容](../APP_0.4.0.md)とstate.jsonのlatest_app_buildを参照。
+新版0.4.0は44件テスト・画面確認済み。過去のWatch導入失敗は改修版SideStoreの直接転送とApp Group修正により解消した。[変更内容](../old/APP_0.4.0.md)とstate.jsonのlatest_app_buildを参照。
 
 ## 今後の基本方針
 

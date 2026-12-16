@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def verify(artifact, digest, run_url, commit, expected_tests=19,
            folder='SideStore_Watch_ペアリング修正版',
-           guide='WATCH_PAIRING_IMPORT_FIX.md'):
+           guide='old/WATCH_PAIRING_IMPORT_FIX.md'):
     artifact = Path(artifact)
     assert hashlib.sha256(artifact.read_bytes()).hexdigest() == digest
     out = ROOT/'release'/folder

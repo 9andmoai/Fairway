@@ -61,13 +61,13 @@
 
 ## 詳細調査と証拠へのリンク
 
-- [最初の親子IDエラー](../SIDESTORE_WATCH.md)
-- [Watch署名の調査](../WATCH_SIGNING_STATUS.md)、[SideStore改修の検討](../SIDESTORE_WATCH_FEASIBILITY.md)
-- [初期19件と実IPA検査](../WATCH_RECHECK.md)、[初期ビルド結果](../WATCH_PERSONAL_RESULTS.md)
-- [認証エラーの調査](../ILOADER_AUTH_INVESTIGATION.md)、[Windows認証版](../WATCH_AUTH_LOADER_RESULTS.md)
-- [証明書上限と鍵再利用](../WATCH_LOADER_CERTIFICATE_REUSE.md)
-- [①への切替](../WATCH_SIDESTORE_MIGRATION.md)、[pairing曖昧判定の修正](../WATCH_PAIRING_IMPORT_FIX.md)
-- [profile診断版](../WATCH_PROFILE_DIAGNOSTICS.md)、[最終Platform対応](../WATCH_IOS_FAMILY_PROFILE_FIX.md)
+- [最初の親子IDエラー](../old/SIDESTORE_WATCH.md)
+- [Watch署名の調査](../old/WATCH_SIGNING_STATUS.md)、[SideStore改修の検討](../old/SIDESTORE_WATCH_FEASIBILITY.md)
+- [初期19件と実IPA検査](../old/WATCH_RECHECK.md)、[初期ビルド結果](../old/WATCH_PERSONAL_RESULTS.md)
+- [認証エラーの調査](../old/ILOADER_AUTH_INVESTIGATION.md)、[Windows認証版](../old/WATCH_AUTH_LOADER_RESULTS.md)
+- [証明書上限と鍵再利用](../old/WATCH_LOADER_CERTIFICATE_REUSE.md)
+- [①への切替](../old/WATCH_SIDESTORE_MIGRATION.md)、[pairing曖昧判定の修正](../old/WATCH_PAIRING_IMPORT_FIX.md)
+- [profile診断版](../old/WATCH_PROFILE_DIAGNOSTICS.md)、[最終Platform対応](../old/WATCH_IOS_FAMILY_PROFILE_FIX.md)
 
 これらは過去時点の記録。現在の実機確認状況は[入口](README.md)と[state.json](state.json)を参照する。
 

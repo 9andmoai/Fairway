@@ -1,4 +1,4 @@
-> これは0.2.0の過去の記録です。現在の手順は[こちら](../INSTALL.md)。
+> これは0.2.0の過去の記録です。現在の手順は[こちら](INSTALL_0.3.0.md)。
 
 # Fairway — iPhone / Apple Watch ゴルフスコア
 
@@ -6,11 +6,11 @@
 
 **ネイティブテスト30件・失敗0件、iPhoneとWatchの実機向けビルドが成功し、Watch同梱の未署名IPAを生成しました。** [成功したビルド](https://github.com/iwamoto0414yuuki-droid/Fairway/actions/runs/40089461199)。実機でのSideStore導入・端末間同期・GPS・電池消費は未検証です。
 
-ローカル配布ファイルは `release/Fairway-0.2.0-unsigned.ipa`（582,670 bytes）、[導入手順](INSTALL.md)、[検証結果](RESULTS.md)。
+ローカル配布ファイルは `release/Fairway-0.2.0-unsigned.ipa`（582,670 bytes）、[導入手順](INSTALL_0.2.0_ARCHIVE.md)、[検証結果](RESULTS.md)。
 
 **実機導入の状況：iPhone版は起動したとの報告がありますが、Watch版は整合性エラーで導入失敗。SideStore向けID修正だけでは解決していません。** Windowsで試す次の候補と限界は [Watch署名状況](WATCH_SIGNING_STATUS.md) を参照してください。
 
-![Watchのスコア入力（40mmシミュレーター）](images/native-watch.png)
+![Watchのスコア入力（40mmシミュレーター）](../images/native-watch.png)
 
 ## 実装した機能
 

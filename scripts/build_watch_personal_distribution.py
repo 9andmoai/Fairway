@@ -89,8 +89,8 @@ def build():
     for path in (ROOT/'release/watch-info-source').iterdir():
         if path.is_file(): shutil.copyfile(path, OUT/path.name)
     shutil.copyfile(ROOT/'tools/watch-support/SOURCE.md', OUT/'SOURCE-and-notices.md')
-    shutil.copyfile(ROOT/'docs/WATCH_RECHECK.md', OUT/'02_再点検と方法の比較.md')
-    shutil.copyfile(ROOT/'docs/WATCH_PERSONAL_RESULTS.md', OUT/'03_ビルド検証結果.md')
+    shutil.copyfile(ROOT/'docs/old/WATCH_RECHECK.md', OUT/'02_再点検と方法の比較.md')
+    shutil.copyfile(ROOT/'docs/old/WATCH_PERSONAL_RESULTS.md', OUT/'03_ビルド検証結果.md')
     helper = OUT/'Fairway-WatchInfo.exe'
     (OUT/'WatchInfo-verification.json').write_text(json.dumps({
         'source_commit':'5e41ddb',

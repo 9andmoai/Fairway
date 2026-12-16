@@ -31,14 +31,14 @@ SideStoreからの上書き更新・Watch導入、ペアリングした実機で
 
 ## 確認した画面
 
-![Watchのスコア入力](images/native-watch.png)
+![Watchのスコア入力](../images/native-watch.png)
 
-![Watchの集計](images/native-watch-summary.png)
+![Watchの集計](../images/native-watch-summary.png)
 
-![Watchのクラブ記録](images/native-watch-clubs.png)
+![Watchのクラブ記録](../images/native-watch-clubs.png)
 
-![iPhoneの集計](images/native-card.png)
+![iPhoneの集計](../images/native-card.png)
 
-![iPhoneのクラブ記録](images/native-clubs.png)
+![iPhoneのクラブ記録](../images/native-clubs.png)
 
-旧版の記録は [0.1.0検証結果](RESULTS_0.1.0.md)。操作・更新手順は [INSTALL](../INSTALL.md)。
+旧版の記録は [0.1.0検証結果](RESULTS_0.1.0.md)。操作・更新手順は [INSTALL](INSTALL_0.3.0.md)。

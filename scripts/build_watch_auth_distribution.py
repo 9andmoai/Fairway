@@ -85,9 +85,9 @@ def build():
     for name in ('Fairway-0.3.0-unsigned.ipa','Fairway-0.3.0-source.zip'):
         shutil.copyfile(ROOT/'release'/name,OUT/name)
     shutil.copyfile(ROOT/'release/verification-0.3.0.json',OUT/'Fairway-verification.json')
-    shutil.copyfile(ROOT/'docs/ILOADER_AUTH_INVESTIGATION.md',OUT/'02_原因調査.md')
-    shutil.copyfile(ROOT/'docs/WATCH_AUTH_LOADER_RESULTS.md',OUT/'03_ビルド検証結果.md')
-    shutil.copyfile(ROOT/'docs/WATCH_LOADER_CERTIFICATE_REUSE.md',OUT/'04_証明書再利用の説明.md')
+    shutil.copyfile(ROOT/'docs/old/ILOADER_AUTH_INVESTIGATION.md',OUT/'02_原因調査.md')
+    shutil.copyfile(ROOT/'docs/old/WATCH_AUTH_LOADER_RESULTS.md',OUT/'03_ビルド検証結果.md')
+    shutil.copyfile(ROOT/'docs/old/WATCH_LOADER_CERTIFICATE_REUSE.md',OUT/'04_証明書再利用の説明.md')
     shutil.copyfile(ROOT/'build/iloader-auth-audit/public-metadata.json',OUT/'public-server-check.json')
     shutil.copyfile(ROOT/'tools/iloader-watch-auth/SOURCE.md',OUT/'SOURCE-and-notices.md')
     guide.OUT=OUT;guide.PAGES=PAGES;guide.GUIDE_NAME='01_導入手順_既存証明書再利用版'
