@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-16",
+  "updated": "2027-01-01",
   "path_base": "repository-root",
   "entry_point": "docs/watch-sideloading/README.md",
   "current_strategy": {
@@ -272,5 +272,18 @@
     "tests": {"recovery_policy": 12, "native_watch": 10, "certificate_parser": 5, "watch_signing": 27},
     "physical_verified": false,
     "status": "ci-tested-physical-unverified"
+  },
+  "upstream_sync": {
+    "updated": "2027-01-01",
+    "guide": "docs/watch-sideloading/UPSTREAM_SYNC_20270101.md",
+    "from": "d97ec133719d79916675bdaf722b82a8d091d545",
+    "to": "a6cb0e7b5cbe8ab5feef2a357dc9a6bdd6ad5aa0",
+    "ci": "https://github.com/9andmoai/Fairway/actions/runs/53135681406",
+    "total_tests": 54,
+    "ipa": "release/SideStore-Watch-20270101/SideStore-Watch-2027.01.01.ipa",
+    "ipa_sha256": "22661f5d696671acce8ac2b0ca1351929eff43cd8b90884d06a34627049e981f",
+    "source_sha256": "380d3f57cb8c98cc5066b1fa89e3a74bc3d5ac5116883e65bf87bc1db26e3465",
+    "physical_verified": false,
+    "released": false
   }
 }
