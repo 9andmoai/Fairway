@@ -6,7 +6,7 @@
 
 | 対象 | 固定コミット / 参照 |
 | --- | --- |
-| SideStore | `d97ec133719d79916675bdaf722b82a8d091d545` |
+| SideStore | `a6cb0e7b5cbe8ab5feef2a357dc9a6bdd6ad5aa0` |
 | SideSign | `752d1ef602aa792a432ffa1e71646dc1ecf7363c`。SideStoreのsubmoduleを確認 |
 | 成功した改修のビルド対象 | Fairway repo `c61107c80a8121f27f4f39e0dd8cc6e3b91e7cf9` |
 | パッチ入口 | [apply.py](../../tools/watch-support/apply.py) |
@@ -109,7 +109,7 @@ Fairway repoのルートで実行。ネットワーク・Xcode・Swift・make・
 
 ```bash
 git clone https://github.com/SideStore/SideStore.git build/SideStore
-git -C build/SideStore checkout d97ec133719d79916675bdaf722b82a8d091d545
+git -C build/SideStore checkout a6cb0e7b5cbe8ab5feef2a357dc9a6bdd6ad5aa0
 git -C build/SideStore submodule update --init --recursive
 git -C build/SideStore/Dependencies/SideSign rev-parse HEAD
 # 752d1ef602aa792a432ffa1e71646dc1ecf7363c と一致すること。

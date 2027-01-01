@@ -51,7 +51,7 @@ Windows上でXcodeは動かない。GitHub ActionsのMac runnerで `.github/work
 
 固定上流:
 
-- SideStore: `d97ec133719d79916675bdaf722b82a8d091d545`
+- SideStore: `a6cb0e7b5cbe8ab5feef2a357dc9a6bdd6ad5aa0`
 - SideSign: `752d1ef602aa792a432ffa1e71646dc1ecf7363c`
 - idevice: `3e55c8486b2057e40c1f74aaaa1155c82341cf76`
 

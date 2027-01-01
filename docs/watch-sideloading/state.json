@@ -80,7 +80,7 @@
     }
   },
   "upstream_pins": {
-    "SideStore": "d97ec133719d79916675bdaf722b82a8d091d545",
+    "SideStore": "a6cb0e7b5cbe8ab5feef2a357dc9a6bdd6ad5aa0",
     "SideSign": "752d1ef602aa792a432ffa1e71646dc1ecf7363c",
     "Rzbck/iloader": "09332620405e321936b25f0f381256bde08e4f86",
     "Rzbck/isideload": "06248a85a1b34ab6278b8849474bef6cc798dcf6",

@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: SideStore/SideStore
-          ref: d97ec133719d79916675bdaf722b82a8d091d545
+          ref: a6cb0e7b5cbe8ab5feef2a357dc9a6bdd6ad5aa0
           submodules: recursive
           path: build/SideStore
       - name: Apply personal Watch changes

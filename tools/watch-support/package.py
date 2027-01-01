@@ -32,7 +32,7 @@ with zipfile.ZipFile(source, 'w', zipfile.ZIP_DEFLATED) as archive:
     if (root/'NativeIDeviceSource/ffi/src/watch_connection_probe.rs').is_file():
         archive.write(here.parents[1]/'.github/workflows/sidestore-watch-probe.yml',
                       'PersonalBuild/sidestore-watch-probe.yml')
-report = {'sideStore_base': 'd97ec133719d79916675bdaf722b82a8d091d545',
+report = {'sideStore_base': 'a6cb0e7b5cbe8ab5feef2a357dc9a6bdd6ad5aa0',
           'sideSign_base': '752d1ef602aa792a432ffa1e71646dc1ecf7363c',
           'ipa_sha256': hashlib.sha256(dest.read_bytes()).hexdigest(),
           'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
