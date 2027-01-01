@@ -284,6 +284,7 @@
     "ipa_sha256": "22661f5d696671acce8ac2b0ca1351929eff43cd8b90884d06a34627049e981f",
     "source_sha256": "380d3f57cb8c98cc5066b1fa89e3a74bc3d5ac5116883e65bf87bc1db26e3465",
     "physical_verified": false,
-    "released": false
+    "released": true,
+    "release": "https://github.com/9andmoai/Fairway/releases/tag/sidestore-watch-2027.01.01"
   }
 }

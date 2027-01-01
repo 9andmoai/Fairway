@@ -10,17 +10,17 @@ App Storeにはないので、Watch対応に改造したSideStoreを使って、
 | | 何をするもの | ダウンロード |
 | --- | --- | --- |
 | **Fairway 0.5.3** | ゴルフアプリ本体（iPhone＋Watch） | [Fairway-0.5.3-unsigned.ipa](https://github.com/9andmoai/Fairway/releases/download/fairway-v0.5.3/Fairway-0.5.3-unsigned.ipa) |
-| **SideStore（Watch対応版）** | FairwayをiPhoneとWatchに入れる。7日ごとの期限更新（Refresh）もこれで行う | [SideStore-Watch-2026.12.16.ipa](https://github.com/9andmoai/Fairway/releases/download/sidestore-watch-2026.12.16/SideStore-Watch-2026.12.16.ipa) |
+| **SideStore（Watch対応版）** | FairwayをiPhoneとWatchに入れる。7日ごとの期限更新（Refresh）もこれで行う | [SideStore-Watch-2027.01.01.ipa](https://github.com/9andmoai/Fairway/releases/download/sidestore-watch-2027.01.01/SideStore-Watch-2027.01.01.ipa) |
 | **Watch情報ツール**（Windows） | 最初に1回だけ、WatchのUDID（端末の番号）を調べる | [Fairway-WatchInfo.exe](https://github.com/9andmoai/Fairway/releases/download/sidestore-watch-2026.12.16/Fairway-WatchInfo.exe) |
 
-それぞれの詳しい説明とハッシュ値は [Fairway 0.5.3](https://github.com/9andmoai/Fairway/releases/tag/fairway-v0.5.3) と [SideStore（Watch対応版）](https://github.com/9andmoai/Fairway/releases/tag/sidestore-watch-2026.12.16) のReleaseにあります。
+それぞれの詳しい説明とハッシュ値は [Fairway 0.5.3](https://github.com/9andmoai/Fairway/releases/tag/fairway-v0.5.3) と [SideStore（Watch対応版）](https://github.com/9andmoai/Fairway/releases/tag/sidestore-watch-2027.01.01) のReleaseにあります。
 
 ## 入れ方
 
 ### はじめて入れる
 
 1. **普通のSideStoreを入れる。** [SideStoreの公式手順](https://docs.sidestore.io/docs/installation/install)に従って、Windowsから入れます。
-2. **Watch対応版に上書きする。** SideStoreの「My Apps」→「＋」で `SideStore-Watch-2026.12.16.ipa` を選びます。別のSideStoreが増えた場合は、そこで止めてください。
+2. **Watch対応版に上書きする。** SideStoreの「My Apps」→「＋」で `SideStore-Watch-2027.01.01.ipa` を選びます。別のSideStoreが増えた場合は、そこで止めてください。
 3. **WatchのUDIDを調べる。** iPhoneをUSBでWindowsにつなぎ、iPhoneとWatchのロックを解除して `Fairway-WatchInfo.exe` を開きます。表示された値は公開しないでください。
 4. **Watchを登録する。** SideStoreの設定にある「Watch対応」でUDIDを入力し、「Watchの登録を確認」を押します。続けて、Watchを手首につけて画面を起こした状態で「Watchペアリングを準備」を押し、Watchに出る確認を承認します。
 5. **Fairwayを入れる。** 「My Apps」→「＋」で `Fairway-0.5.3-unsigned.ipa` を選びます。iPhoneに入った後、Watchにも自動で転送されます。
@@ -40,6 +40,7 @@ App Storeにはないので、Watch対応に改造したSideStoreを使って、
 | iPhoneには入ったが、Watchへの導入が失敗した | 接続が切れた場合は自動で1回やり直します。それでも失敗したら、もう一度UpdateかRefreshを押します。[詳細](docs/watch-sideloading/WATCH_INSTALL_RETRY.md) |
 | 「このWatchのペアリングを準備してください」と出る | 「Watch対応」で、Watchを起こした状態で「Watchペアリングを準備」を1回押します |
 | SideStoreが期限切れで開かない | Windowsから普通のSideStoreを入れ直してから、Watch対応版を上書きします。Fairwayは消しません。[復旧記録](docs/watch-sideloading/RECOVERY_20261213.md) |
+| ペアリングファイルを入れ直しても読み込まれない | 2027.01.01版に本家の修正を入れました（実機では未確認）。上の「すでに使っている」の手順でSideStoreを上書きします。[詳細](docs/watch-sideloading/UPSTREAM_SYNC_20270101.md) |
 | iOSを更新したら接続できない | 「Watch対応」の「iPhoneの接続を確認」を使います。[OS更新後の手順](docs/watch-sideloading/IOS_UPDATE_RECOVERY.md) |
 
 どの場合も、Fairwayの削除、証明書の取り消し、アカウントの変更はしないでください。エラーを報告するときは、エラー全文と、iPhoneとWatchのどちらで起きたかを書いてください。UDIDなど端末を特定できる情報は伏せてください。
@@ -61,7 +62,8 @@ App Storeにはないので、Watch対応に改造したSideStoreを使って、
 
 - SideStoreのWatch対応版は、公式SideStoreとは関係のない非公式の実験版です。
 - 実機で確認できているのは、無料Apple Account・Windows・iPhone 16e・Apple Watch Series 7で、Watch対応版からFairwayを入れて、手動Refresh後もWatchで使えたところまでです。
-- 2026.12.16版で追加した、Watch導入の自動やり直しと英語表示は、まだ実機で確かめていません。
+- 2027.01.01版は、まだ実機で確かめていません。2026.12.16版で追加した、Watch導入の自動やり直しと英語表示も同じです。うまく動かないときは[2026.12.16版](https://github.com/9andmoai/Fairway/releases/tag/sidestore-watch-2026.12.16)を使えます。
+- Appleへのサインインに失敗する障害が、本家のSideStoreでも続いています（[#1882](https://github.com/SideStore/SideStore/issues/1882)）。サインイン済みなら、SideStoreからサインアウトしないでください。
 - 自分のアプリをWatchに入れるのにも使えます。手順は[再利用の手順](docs/watch-sideloading/REUSE_GUIDE.md)にあります。
 
 ## 開発者向け
@@ -83,13 +85,13 @@ Fairway keeps golf scores on Apple Watch and shows each hole on iPhone. It is no
 | | What it does | Download |
 | --- | --- | --- |
 | **Fairway 0.5.3** | The golf app (iPhone + Watch) | [Fairway-0.5.3-unsigned.ipa](https://github.com/9andmoai/Fairway/releases/download/fairway-v0.5.3/Fairway-0.5.3-unsigned.ipa) |
-| **SideStore (Watch-enabled)** | Installs Fairway on iPhone and Watch, and refreshes it every 7 days | [SideStore-Watch-2026.12.16.ipa](https://github.com/9andmoai/Fairway/releases/download/sidestore-watch-2026.12.16/SideStore-Watch-2026.12.16.ipa) |
+| **SideStore (Watch-enabled)** | Installs Fairway on iPhone and Watch, and refreshes it every 7 days | [SideStore-Watch-2027.01.01.ipa](https://github.com/9andmoai/Fairway/releases/download/sidestore-watch-2027.01.01/SideStore-Watch-2027.01.01.ipa) |
 | **Watch info tool** (Windows) | Reads your Watch's UDID once, during setup | [Fairway-WatchInfo.exe](https://github.com/9andmoai/Fairway/releases/download/sidestore-watch-2026.12.16/Fairway-WatchInfo.exe) |
 
 ### First install
 
 1. Install regular SideStore from Windows by following the [official guide](https://docs.sidestore.io/docs/installation/install).
-2. In SideStore, open My Apps → + and choose `SideStore-Watch-2026.12.16.ipa` to update SideStore in place. Stop if a second SideStore appears.
+2. In SideStore, open My Apps → + and choose `SideStore-Watch-2027.01.01.ipa` to update SideStore in place. Stop if a second SideStore appears.
 3. Connect the iPhone to Windows by USB, unlock iPhone and Watch, and run `Fairway-WatchInfo.exe` to read the Watch UDID. Keep it private.
 4. In SideStore's settings, open Watch Support, enter the UDID and tap Verify Watch registration. Then wake the Watch on your wrist, tap Prepare Watch pairing and approve the prompt on the Watch.
 5. In My Apps → +, choose `Fairway-0.5.3-unsigned.ipa`. It is installed on iPhone and then sent to the Watch.
@@ -97,4 +99,4 @@ Fairway keeps golf scores on Apple Watch and shows each hole on iPhone. It is no
 
 To update later, choose the newer IPA in My Apps → + over the installed one. Your Watch registration, pairing and scores are kept. Never delete Fairway, revoke certificates or switch accounts as a fix. If the Watch install fails after an automatic retry, tap Update or Refresh again. More: [setup and refresh guide](docs/watch-sideloading/REUSE_GUIDE.md) (Japanese), [Watch install retry](docs/watch-sideloading/WATCH_INSTALL_RETRY.md) (Japanese).
 
-The Watch-enabled SideStore is an unofficial, experimental modification and is not affiliated with SideStore. Installing Fairway from it and refreshing manually were confirmed with a free Apple Account, Windows, iPhone 16e and Apple Watch Series 7. The automatic retry and English text in the 2026.12.16 build have not been tested on a device yet. When redistributing modified SideStore binaries, include the corresponding source and upstream license notices.
+The Watch-enabled SideStore is an unofficial, experimental modification and is not affiliated with SideStore. Installing Fairway from it and refreshing manually were confirmed with a free Apple Account, Windows, iPhone 16e and Apple Watch Series 7. The 2027.01.01 build, which updates the SideStore base and fixes pairing files that were ignored, has not been tested on a device yet; neither have the automatic retry and English text added in [2026.12.16](https://github.com/9andmoai/Fairway/releases/tag/sidestore-watch-2026.12.16). Signing in to Apple currently fails for many users in upstream SideStore as well ([#1882](https://github.com/SideStore/SideStore/issues/1882)), so do not sign out if you are already signed in. When redistributing modified SideStore binaries, include the corresponding source and upstream license notices.
